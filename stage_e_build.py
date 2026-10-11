@@ -1,0 +1,147 @@
+"""Build identity and compatibility policies for AbduceSpec StageE.12.14.
+
+StageE.12.14 is the final admission-coherence and LLM-observability convergence release.  It preserves StageE.12.13's synthesis, repair, semantic-retention, metric-utility and dense-frontier policies, while closing one final consistency gap: a WP-certified proof consequence that already passed the unit-aware post-WP metric-utility gate must not be silently downgraded when the final portfolio is rebuilt without the residual unit object.  The finalizer may reuse only an authenticated in-process post-WP admission record for the same certified candidate; forged or pre-WP utility hints are ignored.
+
+The release also makes every Stage-E LLM request operationally observable on the console (unless runtime progress is disabled), distinguishing transport failure, empty response, parse failure/recovery, and successful candidate production without printing prompts or raw model content.  Stage D remains the broad Typed-ACSL synthesis stage; Stage E remains bounded post-D correction and residual completion.  New REQUIRES/ASSIGNS/loop synthesis remains disabled, LLM output remains untrusted, Frama-C/WP remains proof authority, and no oracle, mutation, benchmark-name rule, or Stage-D preview C is used.
+"""
+from __future__ import annotations
+
+IMPLEMENTATION_REVISION = "StageE.12.14"
+SCHEMA_VERSION = "abducespec.stageE.v8.7"
+PIPELINE_ID = "FINAL_ADMISSION_COHERENT_LLM_OBSERVABLE_RPCA_V25"
+VALIDATION_SCHEMA_VERSION = "abducespec.stageE.validation.v12.14"
+SPEC_SCHEMA_VERSION = "abducespec.stageE.spec.v8.15"
+ABLATION_SCHEMA_VERSION = "abducespec.stageE.ablation.v2.14"
+
+# Upstream handoff / proof policies.
+SEMANTIC_EQUIVALENCE_POLICY_VERSION = "CONSERVATIVE_ACSL_STRUCTURAL_NORMALIZATION_ROLE_AWARE_V3"
+PORTFOLIO_POLICY_VERSION = "ROLE_AWARE_POST_WP_DEDUP_DOMINANCE_METRIC_UTILITY_E_V12"
+SEMANTIC_GAP_POLICY_VERSION = "DIRECT_OWNER_PROVENANCE_FILTERED_NON_SHRINKING_GAP_V8"
+DOMINANCE_POLICY_VERSION = "ROLE_BUCKETED_CONSERVATIVE_ENTAILMENT_V11"
+LOCAL_CONTEXT_POLICY_VERSION = "A44_NATIVE_TARGET_FOCUSED_SCOPED_AUTHORITY_AND_MATCHED_D_CONTEXT_V7"
+INPUT_COMPATIBILITY_POLICY_VERSION = "STRUCTURED_A_TO_D_REPORT_HANDOFF_V1"
+STAGE_D_BASELINE_REPLAY_POLICY_VERSION = "STAGE_D_SELECTED_EMITTER_REPLAY_V1"
+STAGE_D_SELECTION_COMPAT_VERSION = "REPORT_DECLARED_OBJECTIVE_COMPLETE_SELECTION_COMPAT_V4"
+RESIDUAL_MAP_POLICY_VERSION = "STAGE_C_DEMAND_STAGE_D_COMPLETION_RESIDUAL_MAP_V3"
+CANDIDATE_RECOVERY_POLICY_VERSION = "SEMANTIC_FAMILY_FAIR_RESIDUAL_PATH_FRONTIER_V17"
+SOURCE_RECOVERY_POLICY_VERSION = "FULL_SOURCE_COUNTER_AND_PATH_LIFTING_V14"
+EVIDENCE_BRIDGE_POLICY_VERSION = "STAGE_B_D_CROSS_CHECKED_EVIDENCE_BRIDGE_V2"
+SCAFFOLD_POLICY_VERSION = "BINDER_SAFE_ABDUCTIVE_INDUCTION_PROOF_ADAPTATION_V8"
+AUGMENTATION_POLICY_VERSION = "EVIDENCE_AWARE_DENSE_FRONTIER_RPCA_V16"
+TRUST_POLICY_VERSION = "A44_FOCUSED_INTRINSIC_PLUS_COMPOSITION_REGRESSION_V7"
+PROOF_IMPACT_POLICY_VERSION = "SCOPE_MATCHED_EMPTY_BASELINE_AWARE_GOAL_ALIGNMENT_V6"
+STAGE_A_FOCUS_POLICY_VERSION = "NATIVE_A44_FUNCTION_SCOPE_WITH_EXPLICIT_LEGACY_FALLBACK_V2"
+SCOPED_ADMISSION_POLICY_VERSION = "INTRINSIC_PRECERTIFICATE_THEN_D_COMPOSITION_REGRESSION_V1"
+OUTER_TIMEOUT_POLICY_VERSION = "STAGE_A44_RETRY_AWARE_BOUNDED_OUTER_CAP_V1"
+CACHE_POLICY_VERSION = "TRANSITIVE_RUNTIME_CONFIG_FINGERPRINTED_STAGE_A_CACHE_V2"
+RUNTIME_COMPONENT_POLICY_VERSION = "FAIL_CLOSED_MIXED_STAGE_E_COMPONENT_AUDIT_V2"
+ABLATION_POLICY_VERSION = "D_VS_CALIBRATED_D_VS_EXPANSIVE_RESIDUAL_E_ABLATION_V4"
+
+SUPPORTED_STAGE_A_SCHEMAS = ("abducespec.stageA.v2.6",)
+SUPPORTED_STAGE_A_PIPELINES = ("FAST_FUNCTION_PARTITIONED_V4",)
+SUPPORTED_STAGE_B_SCHEMAS = ("abducespec.stageB.v1.3",)
+SUPPORTED_STAGE_B_PIPELINES = ("DEPENDENCY_SLICED_FORWARD_EVIDENCE_V3",)
+SUPPORTED_STAGE_C_SCHEMAS = ("abducespec.stageC.v1.2",)
+SUPPORTED_STAGE_C_PIPELINES = ("CONTEXTUAL_PROOF_DEMAND_IR_V3",)
+SUPPORTED_STAGE_D_SCHEMAS = ("abducespec.stageD.v1.4",)
+
+KNOWN_STAGE_D_PIPELINES = (
+    "GENERALIZED_INTERFACE_CLOSURE_TYPED_ACSL_V6",
+    "GENERALIZED_STATE_STABLE_INTERFACE_CLOSURE_TYPED_ACSL_V7",
+    "GENERALIZED_PATH_PARTITIONED_INTERFACE_CLOSURE_TYPED_ACSL_V8",
+    "GENERALIZED_DEGRADABLE_PATH_PARTITIONED_INTERFACE_CLOSURE_TYPED_ACSL_V9",
+)
+KNOWN_STAGE_D_REVISIONS = ("StageD.3.5", "StageD.3.6", "StageD.3.7", "StageD.3.8")
+SUPPORTED_STAGE_D_PIPELINES = KNOWN_STAGE_D_PIPELINES
+SUPPORTED_STAGE_D_REVISIONS = KNOWN_STAGE_D_REVISIONS
+
+# This is not a preview-file dependency.  It preserves the historical Stage-D
+# *selection/emission semantics* while replaying from original C + Stage-D JSON.
+STAGE_D_SELECTION_POLICY_BY_PIPELINE = {
+    "GENERALIZED_INTERFACE_CLOSURE_TYPED_ACSL_V6": "OBJECTIVE_RANK_SCORE_ID_GLOBAL_AND_HOST_DEDUP_V1",
+    "GENERALIZED_STATE_STABLE_INTERFACE_CLOSURE_TYPED_ACSL_V7": "RANK_SCORE_OBJECTIVE_ID_GLOBAL_AND_HOST_DEDUP_V2",
+    "GENERALIZED_PATH_PARTITIONED_INTERFACE_CLOSURE_TYPED_ACSL_V8": "RANK_SCORE_OBJECTIVE_ID_GLOBAL_AND_HOST_DEDUP_V2",
+    "GENERALIZED_DEGRADABLE_PATH_PARTITIONED_INTERFACE_CLOSURE_TYPED_ACSL_V9": "RANK_SCORE_OBJECTIVE_ID_GLOBAL_AND_HOST_DEDUP_V2",
+}
+
+# Stage E can improve legacy semantic metrics through ENSURES/LOOP_INVARIANT and
+# broader specification-completeness metrics through LOOP_VARIANT/ASSIGNS.
+# New REQUIRES remain disabled by default because a function body cannot prove
+# an API precondition; enabling them without a separate assumption-justification
+# method would blur Stage E's proof boundary.
+DEFAULT_TARGET_KINDS = {"ENSURES"}
+DEFAULT_ALLOW_NEW_REQUIRES = False
+
+DEFAULT_MAX_RESIDUAL_UNITS = 96
+DEFAULT_MAX_UNITS_PER_FUNCTION = 24
+DEFAULT_MAX_ALTERNATIVES_PER_ATOM = 7
+DEFAULT_MAX_SCAFFOLD_HINTS_PER_UNIT = 12
+DEFAULT_MAX_WP_TRIALS = 144
+
+
+# Stage-E0 precision guard. Stage D remains an unchanged broad hypothesis producer;
+# E0 may only quality-control the selected D baseline under oracle-free evidence.
+PRECISION_GUARD_POLICY_VERSION = "ROLE_AWARE_THEORY_PRUNING_SEMANTIC_RETENTION_REPAIR_V13"
+DEFAULT_PRECISION_GUARD_ENABLED = True
+DEFAULT_PRECISION_GUARD_LLM_ENABLED = True
+DEFAULT_PRECISION_GUARD_MAX_LLM_CALLS = 16
+DEFAULT_PRECISION_GUARD_MAX_LLM_CANDIDATES_PER_CALL = 5
+DEFAULT_PRECISION_GUARD_MAX_AUDITED_CLAUSES = 24
+DEFAULT_PRECISION_GUARD_MAX_WP_TRIALS = 80
+DEFAULT_PRECISION_GUARD_RISK_THRESHOLD = 32.0
+DEFAULT_PRECISION_GUARD_BUDGET_SHARE = 0.76
+DEFAULT_PRECISION_GUARD_BUDGET_CEILING_SECONDS = 480.0
+DEFAULT_PRECISION_GUARD_THEORY_PRUNING = True
+DEFAULT_PROTECT_RESIDUAL_PROOF_BUDGET = True
+DEFAULT_MAX_CERTIFIED_VARIANTS_PER_ATOM = 3
+DEFAULT_MAX_CERTIFIED_REPAIRS_PER_D_CLAUSE = 3
+DEFAULT_FAILURE_REPAIR_ROUNDS_PER_CLAUSE = 3
+DEFAULT_FAILURE_REPAIR_MAX_TARGET_CLAUSES = 14
+
+# Metric-oriented safety/utility thresholds.  They are generic structural scores,
+# never oracle-calibrated per benchmark.
+DEFAULT_TIMEOUT_REPAIR_MIN_SEMANTIC_RETENTION = 0.68
+DEFAULT_METRIC_UTILITY_PROMOTION_THRESHOLD = 0.68
+DEFAULT_MAX_UTILITY_PROMOTIONS_PER_FUNCTION = 2
+DEFAULT_SEMANTIC_ROLE_DOMINANCE_PRUNING = True
+
+# Residual abductive synthesis. It is enabled by default but never trusted without WP.
+DEFAULT_ABDUCTIVE_LLM_ENABLED = True
+DEFAULT_ABDUCTIVE_API_FUNCTION = "api:gpt_request_wrapper"
+DEFAULT_ABDUCTIVE_TIMEOUT_SECONDS = 300
+DEFAULT_ABDUCTIVE_MAX_CALLS = 14
+DEFAULT_ABDUCTIVE_ROUNDS_PER_FUNCTION = 3
+DEFAULT_ABDUCTIVE_MAX_CANDIDATES_PER_CALL = 7
+DEFAULT_ABDUCTIVE_MAX_FUNCTIONS = 14
+DEFAULT_WP_TRIAL_TIMEOUT_SECONDS = 0.0
+
+# Recall-oriented residual controls.  Demand-facet abduction turns unresolved
+# Stage-C instance observations into *abduction targets*, never directly into
+# contracts.  Coalesced probes batch two independent same-function ENSURES for
+# one focused-WP attempt while retaining singleton fallbacks.
+DEFAULT_DEMAND_FACET_ABDUCTION_ENABLED = True
+DEFAULT_COALESCED_CERTIFICATION_ENABLED = True
+DEFAULT_COALESCED_MAX_BATCH_SIZE = 2
+DEFAULT_COALESCED_MAX_PROBES = 10
+
+# StageE.12.14 semantic-depth expansion.  This does not reopen broad synthesis:
+# it only decomposes already selected Stage-D ENSURES into independently useful
+# caller-facing logical facets, each of which must still be WP-certified.
+DEFAULT_SEMANTIC_DEPTH_EXPANSION_ENABLED = True
+DEFAULT_MAX_SEMANTIC_DEPTH_UNITS = 32
+DEFAULT_MAX_SEMANTIC_DEPTH_UNITS_PER_FUNCTION = 6
+DEFAULT_PROOF_DIVERSIFIED_ABDUCTION_ENABLED = True
+
+# Priority weights are generic and benchmark-independent.
+PRIORITY_STAGE_C_RESIDUAL = 100.0
+PRIORITY_STAGE_D_RESIDUAL_GROUP = 90.0
+PRIORITY_COMPLETION_RESIDUAL = 70.0
+PRIORITY_SOURCE_RESIDUAL = 50.0
+PRIORITY_STRUCTURAL_ONLY = 20.0
+
+C_KEYWORDS = {
+    "auto","break","case","char","const","continue","default","do","double","else","enum",
+    "extern","float","for","goto","if","inline","int","long","register","restrict","return",
+    "short","signed","sizeof","static","struct","switch","typedef","union","unsigned","void",
+    "volatile","while","_Bool","_Complex","_Imaginary","true","false","NULL",
+}
