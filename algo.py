@@ -1,11 +1,4 @@
-"""
-    @File: algo.py
-    @Author: Wenyi Mao
-    @Date: <Jun 1, 2026>
-    @Description: SpecSyn 核心实现
-    @Function: 程序分割、规约草图生成、规约综合（迭代生成与修复）、强度评估（变异判别）、验证器集成等
-    @Version: 1.0
-"""
+
 import argparse
 import json
 import os
