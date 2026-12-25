@@ -1,11 +1,4 @@
-"""
-    @File: api.py
-    @Author: Wenyi Mao
-    @Date: <Jun 2, 2026>
-    @Description: LLM 调用模块
-    @Function: 调用不同的 LLM
-    @Version: 1.0
-"""
+
 import os
 import settings
 
@@ -49,7 +42,7 @@ def gpt_request_wrapper(messages:list, temperature:float=0.7):
 
     """
     client = OpenAI(
-        api_key="sk-50efb1f27eb1b07c46192c8e72f418e77db918a78ca1ec0affa13ef3d7b0afc0",
+        api_key="*******************************************",
         base_url="https://api.gettoken.dev/v1"
     )
     try:
@@ -67,7 +60,7 @@ def gpt_request_wrapper(messages:list, temperature:float=0.7):
     """
     client = OpenAI(
         base_url="https://integrate.api.nvidia.com/v1",
-        api_key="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",
+        api_key="*******************************************",
     )
     try:
         completion = client.chat.completions.create(
@@ -88,8 +81,8 @@ def gpt_request_wrapper(messages:list, temperature:float=0.7):
     client = Client(
         host='https://ollama.com',
         # headers={'Authorization': 'Bearer ' + os.environ.get('OLLAMA_API_KEY')}
-        # headers={'Authorization': 'Bearer ' + 'e553a35b6ca343ccb301e6765dff8e4e.luszYBUoYxMgkMqVtSlHr_uD'}
-        headers={'Authorization': 'Bearer ' + '9c1f68da81264c24940e085c7ee9f02b.--j26lyDvjJPt2WXmgyuXoJQ'}
+        # headers={'Authorization': 'Bearer ' + '*******************************************'}
+        headers={'Authorization': 'Bearer ' + '*******************************************'}
     )
     try:
         completion = client.chat(
@@ -112,7 +105,7 @@ def gpt_request_wrapper(messages:list, temperature:float=0.7):
     """
     client = OpenAI(
         base_url="https://openrouter.ai/api/v1",
-        api_key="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",
+        api_key="*******************************************",
     )
     try:
         completion = client.chat.completions.create(
@@ -127,7 +120,7 @@ def gpt_request_wrapper(messages:list, temperature:float=0.7):
 
 
     # client = OpenAI(
-    #     api_key="sk-0ea7e92ab3654690b80389bbd753ae24",
+    #     api_key="*******************************************",
     #     base_url="https://api.deepseek.com"
     # )
     # completion = client.chat.completions.create(
