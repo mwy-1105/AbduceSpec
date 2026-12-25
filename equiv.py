@@ -1,11 +1,4 @@
-"""
-    @File: equiv.py
-    @Author: Wenyi Mao
-    @Date: <Jun 2, 2026>
-    @Description: TCE (Trivial Compiler Equivalence) 算法模块
-    @Function: 判断两个 C 程序是否语义等价，是过滤语义等价变异体的关键组件
-    @Version: 1.0
-"""
+
 import os
 import tempfile
 import subprocess
