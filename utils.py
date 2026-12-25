@@ -1,11 +1,4 @@
-"""
-    @File: utils.py
-    @Author: Wenyi Mao
-    @Date: <Jun 3, 2026>
-    @Description: 工具函数
-    @Function: 命令执行、文件操作、代码处理、日志记录等辅助功能
-    @Version: 1.0
-"""
+
 import time
 import os
 import re
