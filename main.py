@@ -1,11 +1,4 @@
-"""
-    @File: main.py
-    @Author: Wenyi Mao
-    @Date: <Jun 1, 2026>
-    @Description: SpecSyn 主入口文件
-    @Function: 解析命令行参数、设置运行环境、调用核心算法、保存输出结果
-    @Version: 1.0
-"""
+
 import argparse
 import os
 import json
