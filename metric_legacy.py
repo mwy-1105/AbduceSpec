@@ -1,11 +1,4 @@
-"""
-    @File: metric.py
-    @Author: Wenyi Mao
-    @Date: <Jun 4, 2026>
-    @Description: 评估指标计算模块
-    @Function: 计算生成规约的精度和召回率，并与人工构造的 oracle 进行比较
-    @Version: 1.0
-"""
+
 import sys
 import json
 import re
