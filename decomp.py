@@ -1,11 +1,4 @@
-"""
-    @File: decomp.py
-    @Author: Wenyi Mao
-    @Date: <Jun 2, 2026>
-    @Description: 静态分析模块
-    @Function: 从 C 源文件中提取所有关注点，并分析其中的依赖关系
-    @Version: 1.0
-"""
+
 import settings
 import os
 import sys
