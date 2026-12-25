@@ -1,11 +1,4 @@
-"""
-    @File: files.py
-    @Author: Wenyi Mao
-    @Date: <Jun 2, 2026>
-    @Description: 文件系统遍历和项目结构提取模块
-    @Function: 处理包含多个 C 源文件和头文件的项目目录
-    @Version: 1.0
-"""
+
 import os
 import secrets
 
